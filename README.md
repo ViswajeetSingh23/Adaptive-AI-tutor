@@ -1,71 +1,81 @@
-# 🧠 Adaptive AI Study Assistant
+# Adaptive AI Study Assistant
 
-An AI-powered study assistant that adapts the learning experience based on a student's **emotions, performance, and learning behavior**.
+An AI-powered study assistant designed to provide a personalized learning experience by adapting to a student's **emotional state, performance, and learning behavior**.
 
-The system uses webcam-based emotion detection, adaptive difficulty, retrieval-augmented generation (RAG), and large language models to provide a more personalized learning experience.
+The project combines **facial emotion recognition, adaptive learning, retrieval-augmented generation (RAG), and AI-generated explanations** to create an intelligent study assistant.
 
 ---
 
-## 🚀 Project Overview
+## Project Overview
 
 Traditional learning systems generally provide the same content and difficulty to every student.
 
-**Adaptive AI Study Assistant** aims to make learning more personalized by continuously analyzing the student's interaction and adapting the teaching approach.
+The **Adaptive AI Study Assistant** aims to make learning more personalized by analyzing the student's emotional state and performance and using this information to adapt the learning experience.
 
-### Core idea
+### Core Concept
 
 ```text
 Student
-   ↓
+   |
+   v
 Webcam / Interaction
-   ↓
+   |
+   v
 Emotion Detection
-   ↓
+   |
+   v
 Student State
-   ↓
+   |
+   v
 Performance Analysis
-   ↓
+   |
+   v
 Adaptive Decision
-   ↓
+   |
+   v
 Study Material / RAG
-   ↓
+   |
+   v
 AI-generated Explanation
-   ↓
+   |
+   v
 Difficulty Adjustment
-   ↓
+   |
+   v
 Personalized Learning
 ```
 
 ---
 
-## ✨ Features
+## Planned Features
 
-* 🎭 **Emotion Detection** using FER and computer vision
-* 📷 **Real-time Webcam Analysis**
-* 🎯 **Adaptive Difficulty Adjustment**
-* 🧠 **Student State Detection**
-* 📚 **Study Material Retrieval**
-* 🔎 **RAG-based Learning**
-* 🤖 **AI-generated Explanations**
-* 📊 **Session Performance Tracking**
-* 🔄 **Adaptive Teaching Strategy**
-* 🧪 Modular architecture for future experimentation
+* Facial Emotion Detection
+* Real-time Webcam Analysis
+* Student State Detection
+* Adaptive Difficulty Adjustment
+* Study Material Retrieval
+* Retrieval-Augmented Generation (RAG)
+* AI-generated Explanations
+* Student Performance Tracking
+* Adaptive Teaching Strategies
+* Modular AI architecture
 
 ---
 
-## 🏗️ Project Structure
+## Project Structure
 
 ```text
 adaptive_ai_tutor/
-│
+|
 ├── data/
 │   └── study_material/
 │       ├── notes.txt
 │       └── study materials
-│
+|
 ├── old_versions/
 │   ├── adaptive_engine.py
 │   ├── camera_test.py
+│   ├── camera_window_test.py
 │   ├── difficulty_manager.py
 │   ├── emotion_detector.py
 │   ├── emotion_service.py
@@ -75,13 +85,13 @@ adaptive_ai_tutor/
 │   ├── quiz.py
 │   ├── realtime_adaptation.py
 │   └── session_tracker.py
-│
+|
 ├── src/
 │   ├── ai_tutor.py
 │   ├── document_loader.py
 │   ├── emotion_detector.py
 │   └── main.py
-│
+|
 ├── .gitignore
 ├── requirements.txt
 └── README.md
@@ -89,15 +99,15 @@ adaptive_ai_tutor/
 
 ---
 
-## 🧩 System Architecture
+## System Architecture
 
-The project is being developed as a modular AI pipeline.
+The project is being developed as a modular AI system.
 
 ### 1. Emotion Detection
 
-The webcam captures the student's facial expressions and the emotion detection module estimates the student's current emotional state.
+The system uses the student's webcam to capture facial expressions and estimate their emotional state.
 
-Example states include:
+Potential emotions include:
 
 * Happy
 * Neutral
@@ -106,37 +116,50 @@ Example states include:
 * Fear
 * Surprise
 
+The detected emotion can be used as one of the inputs for determining how the tutor should interact with the student.
+
 ---
 
 ### 2. Student State
 
-The detected emotion is combined with learning performance to estimate the student's current state.
+The system combines information such as:
+
+* Emotional state
+* Question-answer performance
+* Accuracy
+* Learning behavior
+
+to estimate the student's current learning state.
 
 For example:
 
 ```text
 High accuracy + positive emotion
-        ↓
-Student is engaged
-        ↓
-Increase difficulty
+          |
+          v
+       Engaged
+          |
+          v
+ Increase difficulty
 ```
 
-or:
+Another example:
 
 ```text
 Low accuracy + negative emotion
-        ↓
-Student may be struggling
-        ↓
+          |
+          v
+ Student may be struggling
+          |
+          v
 Reduce difficulty / provide explanation
 ```
 
 ---
 
-### 3. Adaptive Engine
+### 3. Adaptive Learning
 
-The adaptive engine determines how the tutor should respond.
+The adaptive component determines how the learning experience should change based on the student's current state.
 
 Possible actions include:
 
@@ -147,31 +170,37 @@ maintain_difficulty
 provide_explanation
 ```
 
+The long-term goal is to develop this component into a more intelligent adaptive decision-making system.
+
 ---
 
 ### 4. RAG / Study Material
 
-Relevant information can be retrieved from the student's study material before generating an explanation.
+The system is designed to retrieve relevant information from provided study materials before generating an explanation.
 
 ```text
-Question
-   ↓
-Retrieve relevant content
-   ↓
-Context
-   ↓
+Student Question
+       |
+       v
+Retrieve Relevant Content
+       |
+       v
+Relevant Context
+       |
+       v
 AI Tutor
-   ↓
-Explanation
+       |
+       v
+Personalized Explanation
 ```
 
-This helps the tutor generate answers grounded in the provided learning material.
+This approach helps ground AI-generated responses in the student's study material.
 
 ---
 
 ### 5. AI Tutor
 
-The AI tutor generates explanations and learning responses based on:
+The AI tutor will generate explanations and learning responses based on information such as:
 
 * Student question
 * Retrieved study material
@@ -179,24 +208,26 @@ The AI tutor generates explanations and learning responses based on:
 * Student performance
 * Emotional state
 
----
-
-## 🛠️ Technologies
-
-| Technology  | Purpose                              |
-| ----------- | ------------------------------------ |
-| Python 3.11 | Core programming language            |
-| OpenCV      | Webcam and computer vision           |
-| FER         | Facial emotion recognition           |
-| TensorFlow  | Machine learning backend             |
-| RAG         | Retrieval-based learning             |
-| LLM         | AI-generated explanations            |
-| Git         | Version control                      |
-| GitHub      | Collaboration and repository hosting |
+The goal is to make explanations more appropriate for the student's current learning situation.
 
 ---
 
-## ⚙️ Installation
+## Technologies
+
+| Technology  | Purpose                      |
+| ----------- | ---------------------------- |
+| Python 3.11 | Core programming language    |
+| OpenCV      | Webcam and computer vision   |
+| FER         | Facial emotion recognition   |
+| TensorFlow  | Machine learning backend     |
+| RAG         | Study-material retrieval     |
+| LLM         | AI-generated explanations    |
+| Git         | Version control              |
+| GitHub      | Repository and collaboration |
+
+---
+
+## Installation
 
 ### 1. Clone the repository
 
@@ -213,7 +244,7 @@ python -m venv .venv
 
 ### 3. Activate the virtual environment
 
-Windows PowerShell:
+For Windows PowerShell:
 
 ```powershell
 .venv\Scripts\activate
@@ -235,112 +266,111 @@ pip install -r requirements.txt
 
 ---
 
-## ▶️ Running the Project
+## Running the Project
 
-Activate the virtual environment first:
+Activate the virtual environment:
 
 ```powershell
 .venv\Scripts\activate
 ```
 
-Then run the main application:
+Then run the current main application:
 
 ```bash
 python src/main.py
 ```
 
-> The project is currently under active development, so the exact execution flow may change as additional components are integrated.
+> The project is currently under active development, so the execution flow may change as additional components are integrated.
 
 ---
 
-## 🌿 Git Workflow
+## Study Materials
 
-This project uses separate branches for development.
+Study materials are stored inside:
+
+```text
+data/study_material/
+```
+
+These materials are intended to provide the knowledge base for the future RAG pipeline.
+
+---
+
+## Git and Collaboration
+
+The project is hosted on GitHub and supports collaborative development.
+
+The repository currently contains:
 
 ```text
 main
-  │
-  └── development
-        │
-        ├── feature/your-feature
-        │
-        └── feature/contributor-feature
+development
 ```
 
-### Recommended workflow
+The `development` branch is being used for ongoing development, while `main` represents the primary stable branch.
 
-Create a feature branch:
+As the project grows, contributors will work on separate branches and submit changes for review before they are merged.
 
-```bash
-git checkout development
-git pull
-git checkout -b feature/your-feature
+---
+
+## Future Improvements
+
+* [ ] Complete real-time emotion-aware teaching
+* [ ] Integrate reinforcement learning for adaptive decisions
+* [ ] Build the complete RAG pipeline
+* [ ] Improve study-material processing
+* [ ] Integrate an LLM for personalized explanations
+* [ ] Improve student-state estimation
+* [ ] Add personalized learning profiles
+* [ ] Add question generation
+* [ ] Add learning progress visualization
+* [ ] Build a real-time student dashboard
+* [ ] Support multiple subjects
+* [ ] Improve emotion detection reliability
+* [ ] Develop a web-based interface
+
+---
+
+## Project Goal
+
+The ultimate goal is to build an intelligent study assistant that understands **how a student is learning**, rather than simply checking whether an answer is correct.
+
+By combining:
+
+```text
+Emotion
+   +
+Performance
+   +
+Study Material
+   +
+AI
+   +
+Adaptive Learning
 ```
 
-After making changes:
-
-```bash
-git add .
-git commit -m "Add your feature"
-git push -u origin feature/your-feature
-```
-
-Then create a Pull Request into `development`.
+the system aims to provide a more **personalized, responsive, and effective learning experience**.
 
 ---
 
-## 👥 Collaboration
+## Current Status
 
-The repository supports collaborative development.
+**Active Development**
 
-Contributors should:
+The initial project structure, emotion-detection components, adaptive-learning components, study materials, and GitHub repository have been established.
 
-1. Create a feature branch.
-2. Make their changes.
-3. Commit their changes.
-4. Push the feature branch.
-5. Open a Pull Request.
-6. Merge into `development` after review and testing.
-
-The `main` branch is reserved for stable versions.
+The individual components are currently being developed and integrated into the complete Adaptive AI Study Assistant.
 
 ---
 
-## 🔮 Future Improvements
+## Contributors
 
-Planned improvements include:
+This project is being developed collaboratively.
 
-* [ ] Real-time emotion-aware teaching
-* [ ] Reinforcement learning-based adaptation
-* [ ] Improved RAG pipeline
-* [ ] Better study-material processing
-* [ ] Personalized learning profiles
-* [ ] More accurate student-state estimation
-* [ ] Real-time feedback dashboard
-* [ ] Learning progress visualization
-* [ ] Improved question generation
-* [ ] Multi-subject support
-* [ ] Better AI tutor conversations
-* [ ] Web-based user interface
+Contributors will be added as development progresses.
 
 ---
 
-## 🎯 Goal
-
-The ultimate goal is to create an intelligent learning assistant that can understand **how a student is learning**, not just **what a student is answering**.
-
-By combining emotional state, performance, retrieval systems, and AI, the system aims to provide a more adaptive and personalized learning experience.
-
----
-
-## 📌 Project Status
-
-**🚧 Active Development**
-
-The project is currently being developed and individual components are being integrated into the complete adaptive learning pipeline.
-
----
-
-## 📄 License
+## License
 
 License information will be added as the project develops.
