@@ -1,0 +1,17 @@
+Operating System - Process Management
+
+A process is a program in execution.
+
+A process has its own memory space and system resources.
+
+A Process Control Block (PCB) contains information about a process such as process state, program counter, CPU registers, and scheduling information.
+
+The main states of a process are New, Ready, Running, Waiting, and Terminated.
+
+A process moves from Ready to Running when the CPU scheduler selects it.
+
+A process enters the Waiting state when it waits for an event such as I/O completion.
+
+Context switching is the process of saving the state of one process and loading the state of another process.
+
+Threads are lightweight units of execution within a process.
